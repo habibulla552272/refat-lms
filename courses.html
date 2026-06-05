@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses | LearnHub LMS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/custom.css">
+</head>
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 transition-colors duration-200 flex flex-col min-h-screen">
+
+    <!-- Simple Navbar (Reused from index, normally would be a template but we are doing static HTML) -->
+    <nav class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold text-xl">L</div>
+                        <span class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-sky-500">LearnHub</span>
+                    </a>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-slate-600 dark:text-slate-300 hover:text-indigo-600 font-medium transition">Home</a>
+                    <a href="courses.html" class="text-indigo-600 dark:text-indigo-400 font-medium transition">Courses</a>
+                    <a href="instructors.html" class="text-slate-600 dark:text-slate-300 hover:text-indigo-600 font-medium transition">Instructors</a>
+                </div>
+                <div class="hidden md:flex items-center space-x-4">
+                    <button id="theme-toggle" class="text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg p-2.5 transition">
+                        <i id="theme-toggle-dark-icon" class="fa-solid fa-moon hidden"></i>
+                        <i id="theme-toggle-light-icon" class="fa-solid fa-sun hidden"></i>
+                    </button>
+                    <a href="login.html" class="text-slate-600 dark:text-slate-300 font-medium px-3 py-2">Log in</a>
+                    <a href="signup.html" class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2 rounded-full font-medium transition">Sign up</a>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-600 dark:text-slate-300 p-2"><i class="fa-solid fa-bars text-xl"></i></button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="bg-indigo-600 dark:bg-indigo-900 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-3xl md:text-5xl font-bold text-white mb-4">Explore All Courses</h1>
+            <p class="text-indigo-100 max-w-2xl mx-auto text-lg">Find the perfect course to advance your career and learn new skills.</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full">
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Sidebar Filters -->
+            <aside class="w-full lg:w-64 flex-shrink-0">
+                <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-6 sticky top-24">
+                    <div class="mb-6">
+                        <h3 class="font-bold text-slate-900 dark:text-white mb-3 uppercase tracking-wider text-xs">Search</h3>
+                        <div class="relative">
+                            <input type="text" id="search-input" placeholder="Search courses..." class="w-full pl-10 pr-4 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white">
+                            <i class="fa-solid fa-search absolute left-3 top-3 text-slate-400"></i>
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <h3 class="font-bold text-slate-900 dark:text-white mb-3 uppercase tracking-wider text-xs">Categories</h3>
+                        <div class="space-y-2" id="filter-categories">
+                            <!-- Injected via JS -->
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <h3 class="font-bold text-slate-900 dark:text-white mb-3 uppercase tracking-wider text-xs">Level</h3>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" value="Beginner" class="filter-level rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
+                                <span class="text-sm text-slate-600 dark:text-slate-300">Beginner</span>
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" value="Intermediate" class="filter-level rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
+                                <span class="text-sm text-slate-600 dark:text-slate-300">Intermediate</span>
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" value="Advanced" class="filter-level rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
+                                <span class="text-sm text-slate-600 dark:text-slate-300">Advanced</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button id="reset-filters" class="w-full py-2 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 rounded-lg text-sm font-medium transition">
+                        Reset Filters
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Course Grid -->
+            <div class="flex-grow">
+                <div class="flex justify-between items-center mb-6">
+                    <p class="text-slate-600 dark:text-slate-400 font-medium" id="results-count">Showing 0 courses</p>
+                    <select class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white">
+                        <option>Most Popular</option>
+                        <option>Highest Rated</option>
+                        <option>Newest</option>
+                        <option>Price: Low to High</option>
+                        <option>Price: High to Low</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6" id="all-courses-container">
+                    <!-- Courses injected via JS -->
+                </div>
+
+                <!-- Pagination -->
+                <div class="mt-12 flex justify-center">
+                    <nav class="flex items-center gap-2">
+                        <button class="w-10 h-10 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 transition"><i class="fa-solid fa-chevron-left"></i></button>
+                        <button class="w-10 h-10 flex items-center justify-center rounded-lg bg-indigo-600 text-white font-medium">1</button>
+                        <button class="w-10 h-10 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 font-medium transition">2</button>
+                        <button class="w-10 h-10 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 font-medium transition">3</button>
+                        <span class="text-slate-500">...</span>
+                        <button class="w-10 h-10 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 transition"><i class="fa-solid fa-chevron-right"></i></button>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-300 py-8 border-t border-slate-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p>&copy; 2024 LearnHub Inc. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="data/categories.js"></script>
+    <script src="data/instructors.js"></script>
+    <script src="data/courses.js"></script>
+    
+    <script src="js/app.js"></script>
+    <script src="js/ui.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            renderFilterCategories();
+            renderCourses(getCourses());
+
+            // Search functionality
+            const searchInput = document.getElementById('search-input');
+            searchInput.addEventListener('input', () => applyFilters());
+
+            // Level checkboxes
+            document.querySelectorAll('.filter-level').forEach(cb => {
+                cb.addEventListener('change', () => applyFilters());
+            });
+
+            // Reset filters
+            document.getElementById('reset-filters').addEventListener('click', () => {
+                document.getElementById('search-input').value = '';
+                document.querySelectorAll('.filter-category').forEach(cb => cb.checked = false);
+                document.querySelectorAll('.filter-level').forEach(cb => cb.checked = false);
+                applyFilters();
+            });
+        });
+
+        function applyFilters() {
+            const searchTerm = document.getElementById('search-input').value.toLowerCase();
+
+            const selectedCategories = [...document.querySelectorAll('.filter-category:checked')].map(cb => parseInt(cb.value));
+            const selectedLevels = [...document.querySelectorAll('.filter-level:checked')].map(cb => cb.value);
+
+            let filtered = getCourses();
+
+            if (searchTerm) {
+                filtered = filtered.filter(c => c.title.toLowerCase().includes(searchTerm));
+            }
+            if (selectedCategories.length > 0) {
+                filtered = filtered.filter(c => selectedCategories.includes(c.categoryId));
+            }
+            if (selectedLevels.length > 0) {
+                filtered = filtered.filter(c => selectedLevels.includes(c.level));
+            }
+
+            renderCourses(filtered);
+        }
+
+        function renderFilterCategories() {
+            const container = document.getElementById('filter-categories');
+            const categories = getCategories();
+            let html = '';
+            
+            categories.forEach(cat => {
+                html += `
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" value="${cat.id}" class="filter-category rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
+                        <span class="text-sm text-slate-600 dark:text-slate-300">${cat.name}</span>
+                        <span class="ml-auto text-xs text-slate-400">(${cat.courseCount})</span>
+                    </label>
+                `;
+            });
+            container.innerHTML = html;
+
+            // Attach change listeners to dynamically created category checkboxes
+            document.querySelectorAll('.filter-category').forEach(cb => {
+                cb.addEventListener('change', () => applyFilters());
+            });
+        }
+
+        function renderCourses(courses) {
+            const container = document.getElementById('all-courses-container');
+            const countEl = document.getElementById('results-count');
+            
+            countEl.textContent = `Showing ${courses.length} courses`;
+            
+            if (courses.length === 0) {
+                container.innerHTML = `<div class="col-span-full py-12 text-center text-slate-500 dark:text-slate-400">No courses found matching your criteria.</div>`;
+                return;
+            }
+
+            const instructors = getInstructors();
+            let html = '';
+            
+            courses.forEach(course => {
+                const instructor = instructors.find(i => i.id === course.instructorId);
+                const category = getCategories().find(c => c.id === course.categoryId)?.name || 'General';
+                
+                html += `
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl border border-slate-100 dark:border-slate-700 transition duration-300 flex flex-col group">
+                        <div class="relative overflow-hidden aspect-video">
+                            <img src="${course.image}" alt="${course.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <div class="absolute top-3 left-3 bg-white/90 dark:bg-slate-900/90 backdrop-blur text-xs font-bold px-3 py-1 rounded-full text-slate-800 dark:text-slate-200 shadow-sm">
+                                ${course.level}
+                            </div>
+                        </div>
+                        <div class="p-5 flex flex-col flex-grow">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/30 px-2 py-1 rounded">
+                                    ${category}
+                                </span>
+                            </div>
+                            
+                            <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-2 line-clamp-2 leading-tight">
+                                <a href="course-details.html?id=${course.id}" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">
+                                    ${course.title}
+                                </a>
+                            </h3>
+                            
+                            <div class="flex items-center gap-2 mb-3">
+                                <img src="${instructor.image}" class="w-6 h-6 rounded-full" alt="${instructor.name}">
+                                <span class="text-sm text-slate-500 dark:text-slate-400">${instructor.name}</span>
+                            </div>
+                            
+                            <div class="mt-auto border-t border-slate-100 dark:border-slate-700 pt-3 flex items-center justify-between">
+                                <div class="flex items-center gap-1">
+                                    <span class="text-yellow-400 font-bold text-sm">${course.rating}</span>
+                                    <i class="fa-solid fa-star text-yellow-400 text-xs"></i>
+                                    <span class="text-xs text-slate-500 dark:text-slate-400 ml-1">(${course.reviews.toLocaleString()})</span>
+                                </div>
+                                <div class="font-bold text-lg text-slate-900 dark:text-white">
+                                    ${formatCurrency(course.price)}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | LearnHub LMS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/custom.css">
+</head>
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 transition-colors duration-200">
+
+    <div class="flex h-screen overflow-hidden">
+        
+        <!-- Sidebar -->
+        <aside class="w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col hidden md:flex transition-transform duration-300 z-20">
+            <div class="h-16 flex items-center px-6 border-b border-slate-200 dark:border-slate-800 shrink-0">
+                <a href="index.html" class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold text-xl">L</div>
+                    <span class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-sky-500">LearnHub</span>
+                </a>
+            </div>
+            
+            <div class="flex-1 overflow-y-auto py-4 px-3 space-y-1">
+                <p class="px-3 text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Menu</p>
+                
+                <a href="dashboard.html" class="flex items-center gap-3 px-3 py-2.5 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 rounded-lg font-medium transition">
+                    <i class="fa-solid fa-border-all w-5"></i> Dashboard
+                </a>
+                <a href="my-courses.html" class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white rounded-lg font-medium transition">
+                    <i class="fa-solid fa-book-open w-5"></i> My Courses
+                </a>
+                <a href="profile.html" class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white rounded-lg font-medium transition">
+                    <i class="fa-regular fa-user w-5"></i> Profile
+                </a>
+                <a href="#" class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white rounded-lg font-medium transition">
+                    <i class="fa-solid fa-certificate w-5"></i> Certificates
+                </a>
+                
+                <p class="px-3 text-xs font-semibold text-slate-400 uppercase tracking-wider mt-6 mb-2">Explore</p>
+                <a href="courses.html" class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white rounded-lg font-medium transition">
+                    <i class="fa-solid fa-compass w-5"></i> Browse Courses
+                </a>
+            </div>
+            
+            <div class="p-4 border-t border-slate-200 dark:border-slate-800">
+                <a href="index.html" class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-900/20 dark:hover:text-red-400 rounded-lg font-medium transition">
+                    <i class="fa-solid fa-arrow-right-from-bracket w-5"></i> Logout
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 flex flex-col h-screen overflow-hidden bg-slate-50 dark:bg-slate-900">
+            <!-- Topbar -->
+            <header class="h-16 bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between px-4 sm:px-6 z-10">
+                <div class="flex items-center">
+                    <button class="md:hidden text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 mr-4">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                    <h2 class="text-lg font-bold text-slate-800 dark:text-white hidden sm:block">Welcome back, Alice!</h2>
+                </div>
+                
+                <div class="flex items-center gap-4">
+                    <div class="relative hidden sm:block">
+                        <i class="fa-solid fa-search absolute left-3 top-2.5 text-slate-400"></i>
+                        <input type="text" placeholder="Search..." class="pl-9 pr-4 py-2 bg-slate-100 dark:bg-slate-700 border-none rounded-full text-sm focus:ring-2 focus:ring-indigo-500 w-64 dark:text-white">
+                    </div>
+                    
+                    <button id="theme-toggle" class="text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-full p-2 transition">
+                        <i id="theme-toggle-dark-icon" class="fa-solid fa-moon hidden"></i>
+                        <i id="theme-toggle-light-icon" class="fa-solid fa-sun hidden"></i>
+                    </button>
+                    
+                    <button class="relative text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-full p-2 transition">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+                    </button>
+                    
+                    <div class="w-8 h-8 rounded-full bg-indigo-100 overflow-hidden border border-slate-200 dark:border-slate-700">
+                        <img src="https://i.pravatar.cc/150?img=47" alt="Profile" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
+                
+                <!-- Stats Row -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <!-- Stat Card 1 -->
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-700 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 font-medium">Enrolled Courses</p>
+                            <h3 class="text-2xl font-bold text-slate-900 dark:text-white" id="stat-enrolled">0</h3>
+                        </div>
+                    </div>
+                    
+                    <!-- Stat Card 2 -->
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-700 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-green-50 dark:bg-green-900/30 text-green-600 dark:text-green-400 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-check-circle"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 font-medium">Completed</p>
+                            <h3 class="text-2xl font-bold text-slate-900 dark:text-white" id="stat-completed">0</h3>
+                        </div>
+                    </div>
+
+                    <!-- Stat Card 3 -->
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-700 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-purple-50 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-certificate"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 font-medium">Certificates</p>
+                            <h3 class="text-2xl font-bold text-slate-900 dark:text-white" id="stat-certs">0</h3>
+                        </div>
+                    </div>
+
+                    <!-- Stat Card 4 -->
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-700 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-orange-50 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 font-medium">Hours Learned</p>
+                            <h3 class="text-2xl font-bold text-slate-900 dark:text-white" id="stat-hours">0</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Left Column: Continue Learning -->
+                    <div class="lg:col-span-2 space-y-8">
+                        
+                        <!-- Continue Learning -->
+                        <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 p-6">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white">Continue Learning</h3>
+                                <a href="my-courses.html" class="text-sm text-indigo-600 dark:text-indigo-400 font-medium hover:underline">View All</a>
+                            </div>
+                            
+                            <div class="space-y-6" id="continue-learning-container">
+                                <!-- Courses injected via JS -->
+                            </div>
+                        </div>
+
+                    </div>
+                    
+                    <!-- Right Column: Sidebar content -->
+                    <div class="space-y-8">
+                        <!-- Daily Goal -->
+                        <div class="bg-indigo-600 rounded-2xl shadow-sm p-6 text-white relative overflow-hidden">
+                            <div class="absolute -right-6 -top-6 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
+                            
+                            <h3 class="text-lg font-bold mb-1">Daily Goal</h3>
+                            <p class="text-indigo-200 text-sm mb-6">You're almost there!</p>
+                            
+                            <div class="flex justify-between items-end mb-2">
+                                <span class="text-3xl font-bold">45 <span class="text-lg text-indigo-200 font-normal">/ 60 min</span></span>
+                            </div>
+                            
+                            <div class="w-full bg-indigo-900/50 rounded-full h-3 mb-2">
+                                <div class="bg-white rounded-full h-3" style="width: 75%"></div>
+                            </div>
+                            <p class="text-xs text-indigo-200 text-right">75% completed</p>
+                        </div>
+                        
+                        <!-- Recent Activity -->
+                        <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 p-6">
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-6">Recent Activity</h3>
+                            
+                            <div class="relative pl-6 border-l-2 border-slate-100 dark:border-slate-700 space-y-6">
+                                <!-- Activity Item -->
+                                <div class="relative">
+                                    <div class="absolute -left-[31px] bg-white dark:bg-slate-800 w-4 h-4 rounded-full border-2 border-indigo-500"></div>
+                                    <p class="text-sm font-bold text-slate-900 dark:text-white">Completed Lecture</p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Introduction to React Hooks</p>
+                                    <p class="text-xs text-slate-400 mt-2">2 hours ago</p>
+                                </div>
+                                <!-- Activity Item -->
+                                <div class="relative">
+                                    <div class="absolute -left-[31px] bg-white dark:bg-slate-800 w-4 h-4 rounded-full border-2 border-slate-300 dark:border-slate-600"></div>
+                                    <p class="text-sm font-bold text-slate-900 dark:text-white">Earned Certificate</p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">JavaScript Basics</p>
+                                    <p class="text-xs text-slate-400 mt-2">Yesterday</p>
+                                </div>
+                                <!-- Activity Item -->
+                                <div class="relative">
+                                    <div class="absolute -left-[31px] bg-white dark:bg-slate-800 w-4 h-4 rounded-full border-2 border-slate-300 dark:border-slate-600"></div>
+                                    <p class="text-sm font-bold text-slate-900 dark:text-white">Enrolled in Course</p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">UI/UX Design Masterclass</p>
+                                    <p class="text-xs text-slate-400 mt-2">3 days ago</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="data/students.js"></script>
+    <script src="data/courses.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/ui.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if(typeof dashboardStats !== 'undefined') {
+                document.getElementById('stat-enrolled').textContent = dashboardStats.totalEnrolled;
+                document.getElementById('stat-completed').textContent = dashboardStats.completedCourses;
+                document.getElementById('stat-certs').textContent = dashboardStats.certificatesEarned;
+                document.getElementById('stat-hours').textContent = dashboardStats.totalLearningHours;
+            }
+
+            renderContinueLearning();
+        });
+
+        function renderContinueLearning() {
+            const container = document.getElementById('continue-learning-container');
+            if(!container) return;
+            
+            // Dummy logic to pick top 2 enrolled courses
+            const student = getStudents()[0]; // Alice
+            const enrolledCourseIds = student.enrolledCourses.slice(0, 2);
+            const courses = getCourses().filter(c => enrolledCourseIds.includes(c.id));
+            
+            let html = '';
+            
+            // Random progress for demo
+            const progresses = [65, 32];
+            
+            courses.forEach((course, index) => {
+                const progress = progresses[index] || 10;
+                
+                html += `
+                    <div class="flex flex-col sm:flex-row gap-4 items-center group">
+                        <div class="w-full sm:w-48 h-32 flex-shrink-0 rounded-xl overflow-hidden relative">
+                            <img src="${course.image}" alt="${course.title}" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                                <i class="fa-solid fa-play text-white text-3xl"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="flex-grow w-full">
+                            <span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/30 px-2 py-1 rounded inline-block mb-2">Web Development</span>
+                            <h4 class="font-bold text-slate-900 dark:text-white text-lg mb-1 line-clamp-1">${course.title}</h4>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Next: Section 3 - React Hooks Deep Dive</p>
+                            
+                            <div class="flex items-center gap-3">
+                                <div class="flex-grow bg-slate-100 dark:bg-slate-700 rounded-full h-2">
+                                    <div class="bg-indigo-600 rounded-full h-2" style="width: ${progress}%"></div>
+                                </div>
+                                <span class="text-xs font-bold text-slate-700 dark:text-slate-300 w-8">${progress}%</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+    </script>
+</body>
+</html>

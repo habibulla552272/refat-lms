@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instructors | LearnHub LMS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/custom.css">
+</head>
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 transition-colors duration-200 flex flex-col min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold text-xl">L</div>
+                        <span class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-sky-500">LearnHub</span>
+                    </a>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-slate-600 dark:text-slate-300 hover:text-indigo-600 font-medium transition">Home</a>
+                    <a href="courses.html" class="text-slate-600 dark:text-slate-300 hover:text-indigo-600 font-medium transition">Courses</a>
+                    <a href="instructors.html" class="text-indigo-600 dark:text-indigo-400 font-medium transition">Instructors</a>
+                </div>
+                <div class="hidden md:flex items-center space-x-4">
+                    <button id="theme-toggle" class="text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg p-2.5 transition">
+                        <i id="theme-toggle-dark-icon" class="fa-solid fa-moon hidden"></i>
+                        <i id="theme-toggle-light-icon" class="fa-solid fa-sun hidden"></i>
+                    </button>
+                    <a href="login.html" class="text-slate-600 dark:text-slate-300 font-medium px-3 py-2">Log in</a>
+                    <a href="signup.html" class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2 rounded-full font-medium transition">Sign up</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <div class="bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 pt-16 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-3xl md:text-5xl font-bold text-slate-900 dark:text-white mb-6">Meet Our Expert Instructors</h1>
+            <p class="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto text-lg mb-8">Learn from industry professionals who are passionate about sharing their knowledge and helping you succeed.</p>
+            
+            <!-- Search -->
+            <div class="max-w-xl mx-auto relative">
+                <input type="text" id="instructor-search" placeholder="Search by name or skill..." class="w-full pl-12 pr-4 py-4 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-full text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm text-lg">
+                <i class="fa-solid fa-search absolute left-5 top-5 text-slate-400 text-lg"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8" id="instructors-container">
+            <!-- Instructors injected via JS -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-300 py-8 border-t border-slate-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p>&copy; 2024 LearnHub Inc. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="data/instructors.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/ui.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            renderInstructors(getInstructors());
+
+            document.getElementById('instructor-search').addEventListener('input', (e) => {
+                const term = e.target.value.toLowerCase();
+                const filtered = getInstructors().filter(i => 
+                    i.name.toLowerCase().includes(term) || 
+                    i.skills.some(s => s.toLowerCase().includes(term))
+                );
+                renderInstructors(filtered);
+            });
+        });
+
+        function renderInstructors(instructors) {
+            const container = document.getElementById('instructors-container');
+            
+            if (instructors.length === 0) {
+                container.innerHTML = `<div class="col-span-full py-12 text-center text-slate-500">No instructors found.</div>`;
+                return;
+            }
+
+            let html = '';
+            instructors.forEach(instructor => {
+                let skillsHtml = instructor.skills.map(skill => 
+                    `<span class="bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs px-2 py-1 rounded font-medium">${skill}</span>`
+                ).join('');
+
+                html += `
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm hover:shadow-xl border border-slate-100 dark:border-slate-700 transition duration-300 flex flex-col text-center group">
+                        <div class="relative w-24 h-24 mx-auto mb-4">
+                            <img src="${instructor.image}" alt="${instructor.name}" class="w-full h-full rounded-full object-cover border-4 border-white dark:border-slate-800 shadow-md group-hover:scale-105 transition">
+                        </div>
+                        
+                        <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1">
+                            <a href="#" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">${instructor.name}</a>
+                        </h3>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm mb-4 h-10 line-clamp-2">${instructor.title}</p>
+                        
+                        <div class="flex items-center justify-center gap-4 text-sm text-slate-600 dark:text-slate-300 mb-6">
+                            <div class="flex items-center gap-1">
+                                <i class="fa-solid fa-star text-yellow-400"></i>
+                                <span class="font-bold text-slate-900 dark:text-white">${instructor.rating}</span>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <i class="fa-solid fa-user-group text-slate-400"></i>
+                                <span>${(instructor.students / 1000).toFixed(1)}k</span>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <i class="fa-solid fa-play text-slate-400"></i>
+                                <span>${instructor.courses}</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex flex-wrap justify-center gap-2 mt-auto">
+                            ${skillsHtml}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Details | LearnHub LMS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/custom.css">
+</head>
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 transition-colors duration-200">
+
+    <!-- Navbar -->
+    <nav class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold text-xl">L</div>
+                        <span class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-sky-500">LearnHub</span>
+                    </a>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-slate-600 dark:text-slate-300 hover:text-indigo-600 font-medium transition">Home</a>
+                    <a href="courses.html" class="text-slate-600 dark:text-slate-300 hover:text-indigo-600 font-medium transition">Courses</a>
+                    <a href="instructors.html" class="text-slate-600 dark:text-slate-300 hover:text-indigo-600 font-medium transition">Instructors</a>
+                </div>
+                <div class="hidden md:flex items-center space-x-4">
+                    <button id="theme-toggle" class="text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg p-2.5 transition">
+                        <i id="theme-toggle-dark-icon" class="fa-solid fa-moon hidden"></i>
+                        <i id="theme-toggle-light-icon" class="fa-solid fa-sun hidden"></i>
+                    </button>
+                    <a href="login.html" class="text-slate-600 dark:text-slate-300 font-medium px-3 py-2">Log in</a>
+                    <a href="signup.html" class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2 rounded-full font-medium transition">Sign up</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Course Header -->
+    <div class="bg-slate-900 text-white pt-12 pb-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="w-full lg:w-2/3 pr-0 lg:pr-12">
+                <div class="flex items-center gap-2 text-sm text-indigo-300 mb-4" id="course-breadcrumbs">
+                    <a href="index.html" class="hover:text-white">Home</a>
+                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                    <a href="courses.html" class="hover:text-white">Courses</a>
+                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                    <span id="breadcrumb-category">Development</span>
+                </div>
+                
+                <h1 class="text-3xl md:text-5xl font-bold mb-6 leading-tight" id="course-title">
+                    Loading Course...
+                </h1>
+                
+                <p class="text-slate-300 text-lg mb-6 max-w-3xl" id="course-subtitle">
+                    Master the skills needed to succeed in this comprehensive and highly rated course.
+                </p>
+                
+                <div class="flex flex-wrap items-center gap-6 text-sm mb-8">
+                    <div class="flex items-center gap-2">
+                        <span class="text-yellow-400 font-bold" id="course-rating-val">4.8</span>
+                        <div class="text-yellow-400 text-sm" id="course-stars"></div>
+                        <a href="#reviews" class="text-indigo-300 hover:text-white transition" id="course-reviews-link">(0 ratings)</a>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-user-group text-slate-400"></i>
+                        <span id="course-students">0 students</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-layer-group text-slate-400"></i>
+                        <span id="course-level">All Levels</span>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-3">
+                    <img src="https://i.pravatar.cc/150" alt="Instructor" id="course-instructor-img" class="w-10 h-10 rounded-full border-2 border-slate-700">
+                    <div class="text-sm">
+                        <div class="text-slate-400">Created by</div>
+                        <a href="#instructor" class="font-medium text-indigo-300 hover:text-white transition" id="course-instructor-name">Instructor Name</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-24 mb-24 flex flex-col lg:flex-row gap-8 relative">
+        
+        <!-- Left Column -->
+        <div class="w-full lg:w-2/3 bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+            <!-- Tabs -->
+            <div class="flex border-b border-slate-200 dark:border-slate-700 overflow-x-auto no-scrollbar">
+                <button class="px-6 py-4 font-medium text-indigo-600 dark:text-indigo-400 border-b-2 border-indigo-600 dark:border-indigo-400 whitespace-nowrap">Overview</button>
+                <button class="px-6 py-4 font-medium text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 whitespace-nowrap">Curriculum</button>
+                <button class="px-6 py-4 font-medium text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 whitespace-nowrap">Instructor</button>
+                <button class="px-6 py-4 font-medium text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 whitespace-nowrap">Reviews</button>
+            </div>
+            
+            <div class="p-8">
+                <!-- Overview Section -->
+                <section id="overview" class="mb-12">
+                    <h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-6">What you'll learn</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+                        <div class="flex gap-3">
+                            <i class="fa-solid fa-check text-indigo-600 dark:text-indigo-400 mt-1"></i>
+                            <span class="text-slate-600 dark:text-slate-300">Master the core concepts from scratch</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <i class="fa-solid fa-check text-indigo-600 dark:text-indigo-400 mt-1"></i>
+                            <span class="text-slate-600 dark:text-slate-300">Build real-world projects for your portfolio</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <i class="fa-solid fa-check text-indigo-600 dark:text-indigo-400 mt-1"></i>
+                            <span class="text-slate-600 dark:text-slate-300">Learn industry best practices</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <i class="fa-solid fa-check text-indigo-600 dark:text-indigo-400 mt-1"></i>
+                            <span class="text-slate-600 dark:text-slate-300">Prepare for job interviews in this field</span>
+                        </div>
+                    </div>
+                    
+                    <h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-4">Description</h2>
+                    <div class="text-slate-600 dark:text-slate-300 space-y-4 leading-relaxed">
+                        <p>This course is designed to take you from absolute beginner to advanced proficiency. We cover everything you need to know with hands-on examples and practical exercises.</p>
+                        <p>Join thousands of other students who have successfully completed this program and advanced their careers. The curriculum is updated regularly to ensure you are learning the most modern techniques.</p>
+                    </div>
+                </section>
+
+                <!-- Curriculum Section -->
+                <section id="curriculum" class="mb-12">
+                    <h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-6">Course Content</h2>
+                    <div class="text-sm text-slate-500 mb-4 flex justify-between">
+                        <span>4 Sections • 12 Lectures • 5h 30m total length</span>
+                        <button class="text-indigo-600 hover:underline">Expand All</button>
+                    </div>
+                    
+                    <div class="border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden">
+                        <!-- Accordion Item 1 -->
+                        <div class="border-b border-slate-200 dark:border-slate-700">
+                            <button class="w-full flex justify-between items-center p-4 bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                                <span class="font-bold text-slate-900 dark:text-white">Section 1: Introduction</span>
+                                <i class="fa-solid fa-chevron-down text-slate-400"></i>
+                            </button>
+                            <div class="p-4 bg-white dark:bg-slate-800 space-y-3">
+                                <div class="flex justify-between items-center text-slate-600 dark:text-slate-300 text-sm">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fa-brands fa-youtube text-slate-400"></i>
+                                        <a href="#" class="hover:text-indigo-600 transition">Welcome to the Course</a>
+                                    </div>
+                                    <span class="text-slate-400">02:30</span>
+                                </div>
+                                <div class="flex justify-between items-center text-slate-600 dark:text-slate-300 text-sm">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fa-brands fa-youtube text-slate-400"></i>
+                                        <a href="#" class="hover:text-indigo-600 transition">Setting up your environment</a>
+                                    </div>
+                                    <span class="text-slate-400">15:45</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Accordion Item 2 -->
+                        <div>
+                            <button class="w-full flex justify-between items-center p-4 bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                                <span class="font-bold text-slate-900 dark:text-white">Section 2: Core Concepts</span>
+                                <i class="fa-solid fa-chevron-up text-slate-400"></i>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Instructor -->
+                <section id="instructor" class="mb-12">
+                    <h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-6">Instructor</h2>
+                    <div class="flex flex-col md:flex-row gap-6">
+                        <img src="https://i.pravatar.cc/150" id="inst-profile-img" class="w-32 h-32 rounded-full object-cover border-4 border-slate-100 dark:border-slate-700">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white" id="inst-name">Instructor Name</h3>
+                            <p class="text-slate-500 dark:text-slate-400 mb-4" id="inst-title">Professional Title</p>
+                            
+                            <div class="flex flex-wrap gap-4 mb-4 text-sm text-slate-700 dark:text-slate-300">
+                                <div class="flex items-center gap-2">
+                                    <i class="fa-solid fa-star text-yellow-400"></i> <span id="inst-rating">4.8 Rating</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i class="fa-solid fa-user-group text-slate-400"></i> <span id="inst-students">100k Students</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i class="fa-solid fa-play text-slate-400"></i> <span id="inst-courses">15 Courses</span>
+                                </div>
+                            </div>
+                            
+                            <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                                I am a passionate educator and professional with years of industry experience. My goal is to help you learn real-world skills that you can apply immediately to your career.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Reviews -->
+                <section id="reviews">
+                    <h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-6">Student Feedback</h2>
+                    <div class="space-y-6" id="reviews-container">
+                        <!-- Reviews injected via JS -->
+                    </div>
+                </section>
+            </div>
+        </div>
+        
+        <!-- Right Column (Sticky Enrollment Card) -->
+        <div class="w-full lg:w-1/3">
+            <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 overflow-hidden sticky top-24">
+                <div class="relative aspect-video bg-slate-900 flex items-center justify-center group cursor-pointer">
+                    <img src="" id="course-thumbnail" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-40 transition">
+                    <div class="w-16 h-16 bg-white/20 backdrop-blur rounded-full flex items-center justify-center z-10 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-play text-white text-2xl ml-1"></i>
+                    </div>
+                    <span class="absolute bottom-4 z-10 text-white font-medium drop-shadow-md">Preview this course</span>
+                </div>
+                
+                <div class="p-6">
+                    <div class="text-3xl font-bold text-slate-900 dark:text-white mb-6" id="course-price">$0.00</div>
+                    
+                    <button class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-4 rounded-xl font-bold text-lg mb-4 transition shadow-lg shadow-indigo-600/30">
+                        Add to Cart
+                    </button>
+                    <button class="w-full bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-white py-3 rounded-xl font-bold transition">
+                        Buy Now
+                    </button>
+                    
+                    <p class="text-center text-xs text-slate-500 mt-4 mb-6">30-Day Money-Back Guarantee</p>
+                    
+                    <div class="space-y-4">
+                        <h4 class="font-bold text-slate-900 dark:text-white">This course includes:</h4>
+                        <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-video text-slate-400 w-4"></i> <span id="course-length-info">Video length</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-regular fa-file text-slate-400 w-4"></i> 10 articles
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-download text-slate-400 w-4"></i> 15 downloadable resources
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-mobile-screen text-slate-400 w-4"></i> Access on mobile and TV
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-certificate text-slate-400 w-4"></i> Certificate of completion
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="border-t border-slate-200 dark:border-slate-700 mt-6 pt-6 flex justify-between text-sm">
+                        <button class="text-slate-600 dark:text-slate-400 font-medium hover:text-indigo-600 transition">Share</button>
+                        <button class="text-slate-600 dark:text-slate-400 font-medium hover:text-indigo-600 transition">Gift this course</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+
+    <!-- Scripts -->
+    <script src="data/categories.js"></script>
+    <script src="data/instructors.js"></script>
+    <script src="data/courses.js"></script>
+    <script src="data/reviews.js"></script>
+    <script src="data/students.js"></script>
+    
+    <script src="js/app.js"></script>
+    <script src="js/ui.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Very simple router to get course ID from URL (e.g. ?id=1)
+            const urlParams = new URLSearchParams(window.location.search);
+            let courseId = parseInt(urlParams.get('id'));
+            
+            // Fallback for demo if no ID
+            if(!courseId || isNaN(courseId)) {
+                courseId = 1;
+            }
+            
+            loadCourseDetails(courseId);
+        });
+
+        function loadCourseDetails(id) {
+            const course = getCourses().find(c => c.id === id);
+            if(!course) return;
+            
+            const instructor = getInstructors().find(i => i.id === course.instructorId);
+            const category = getCategories().find(c => c.id === course.categoryId);
+            
+            // Header
+            document.getElementById('course-title').textContent = course.title;
+            document.getElementById('breadcrumb-category').textContent = category ? category.name : 'Category';
+            document.getElementById('course-rating-val').textContent = course.rating;
+            document.getElementById('course-stars').innerHTML = generateStars(course.rating);
+            document.getElementById('course-reviews-link').textContent = `(${course.reviews.toLocaleString()} ratings)`;
+            document.getElementById('course-students').textContent = `${course.students.toLocaleString()} students`;
+            document.getElementById('course-level').textContent = course.level;
+            
+            document.getElementById('course-instructor-name').textContent = instructor.name;
+            document.getElementById('course-instructor-img').src = instructor.image;
+            
+            // Sidebar Card
+            document.getElementById('course-thumbnail').src = course.image;
+            document.getElementById('course-price').textContent = formatCurrency(course.price);
+            document.getElementById('course-length-info').textContent = `${course.duration} on-demand video`;
+            
+            // Instructor Section
+            document.getElementById('inst-profile-img').src = instructor.image;
+            document.getElementById('inst-name').textContent = instructor.name;
+            document.getElementById('inst-title').textContent = instructor.title;
+            document.getElementById('inst-rating').textContent = `${instructor.rating} Instructor Rating`;
+            document.getElementById('inst-students').textContent = `${instructor.students.toLocaleString()} Students`;
+            document.getElementById('inst-courses').textContent = `${instructor.courses} Courses`;
+
+            // Reviews Section
+            const courseReviews = getReviews().filter(r => r.courseId === course.id).slice(0, 3);
+            const students = getStudents();
+            const reviewsContainer = document.getElementById('reviews-container');
+            let reviewsHtml = '';
+            
+            courseReviews.forEach(review => {
+                const student = students.find(s => s.id === review.studentId) || { name: 'Anonymous', image: 'https://i.pravatar.cc/150' };
+                reviewsHtml += `
+                    <div class="border-b border-slate-100 dark:border-slate-700 pb-6 last:border-0">
+                        <div class="flex items-start gap-4">
+                            <img src="${student.image}" class="w-12 h-12 rounded-full object-cover">
+                            <div>
+                                <h4 class="font-bold text-slate-900 dark:text-white">${student.name}</h4>
+                                <div class="flex items-center gap-2 mb-2">
+                                    <div class="flex">${generateStars(review.rating)}</div>
+                                    <span class="text-xs text-slate-500">${new Date(review.date).toLocaleDateString()}</span>
+                                </div>
+                                <p class="text-slate-600 dark:text-slate-300 text-sm">${review.comment}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            if(reviewsHtml === '') {
+                reviewsHtml = '<p class="text-slate-500">No reviews yet for this course.</p>';
+            }
+            
+            reviewsContainer.innerHTML = reviewsHtml;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub | Modern Learning Management System</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/custom.css">
+</head>
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 transition-colors duration-200">
+
+    <!-- Navbar -->
+    <nav class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-md sticky top-0 z-50 border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold text-xl">L</div>
+                        <span class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-sky-500 dark:from-indigo-400 dark:to-sky-400">LearnHub</span>
+                    </a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-indigo-600 dark:text-indigo-400 font-medium">Home</a>
+                    <a href="courses.html" class="text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium transition">Courses</a>
+                    <a href="instructors.html" class="text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium transition">Instructors</a>
+                </div>
+
+                <!-- Right Actions -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <!-- Theme Toggle -->
+                    <button id="theme-toggle" type="button" class="text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none rounded-lg text-sm p-2.5 transition">
+                        <i id="theme-toggle-dark-icon" class="fa-solid fa-moon hidden"></i>
+                        <i id="theme-toggle-light-icon" class="fa-solid fa-sun hidden"></i>
+                    </button>
+                    
+                    <a href="login.html" class="text-slate-600 dark:text-slate-300 hover:text-indigo-600 font-medium px-3 py-2">Log in</a>
+                    <a href="signup.html" class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-full font-medium transition shadow-lg shadow-indigo-600/20">Sign up</a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center gap-4">
+                    <button id="mobile-theme-toggle" class="text-slate-500">
+                        <i class="fa-solid fa-circle-half-stroke"></i>
+                    </button>
+                    <button id="mobile-menu-btn" class="text-slate-600 dark:text-slate-300 hover:text-indigo-600 focus:outline-none p-2">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="index.html" class="block px-3 py-2 text-indigo-600 font-medium">Home</a>
+                <a href="courses.html" class="block px-3 py-2 text-slate-600 dark:text-slate-300 font-medium">Courses</a>
+                <a href="instructors.html" class="block px-3 py-2 text-slate-600 dark:text-slate-300 font-medium">Instructors</a>
+                <a href="login.html" class="block px-3 py-2 text-slate-600 dark:text-slate-300 font-medium">Log in</a>
+                <a href="signup.html" class="block px-3 py-2 text-indigo-600 font-medium">Sign up</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden pt-16 pb-24 lg:pt-32 lg:pb-40">
+        <!-- Background decorative elements -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] opacity-20 pointer-events-none">
+            <div class="absolute inset-0 bg-gradient-to-r from-indigo-500 to-purple-500 blur-3xl rounded-full mix-blend-multiply dark:mix-blend-lighten"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-4xl mx-auto">
+                <span class="inline-block py-1 px-3 rounded-full bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 text-sm font-semibold mb-6 border border-indigo-100 dark:border-indigo-800">
+                    🚀 The #1 Learning Platform
+                </span>
+                <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-8 text-slate-900 dark:text-white">
+                    Unlock your potential with <br/>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-sky-500">World-Class</span> Learning
+                </h1>
+                <p class="text-xl text-slate-600 dark:text-slate-400 mb-10 max-w-2xl mx-auto leading-relaxed">
+                    Access over thousands of high-quality courses taught by industry experts. Learn at your own pace and accelerate your career.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="courses.html" class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-4 rounded-full font-semibold text-lg transition shadow-xl shadow-indigo-600/30 flex items-center justify-center gap-2">
+                        Explore Courses <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="#how-it-works" class="w-full sm:w-auto bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 px-8 py-4 rounded-full font-semibold text-lg transition flex items-center justify-center gap-2">
+                        <i class="fa-regular fa-circle-play"></i> See how it works
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Dashboard Mockup Image -->
+            <div class="mt-20 relative mx-auto max-w-5xl">
+                <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 backdrop-blur-xl p-2 shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80" alt="Dashboard Preview" class="rounded-xl w-full object-cover h-[400px] lg:h-[600px] shadow-sm opacity-90">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-12 bg-white dark:bg-slate-800/50 border-y border-slate-100 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <div class="text-4xl font-bold text-slate-900 dark:text-white mb-2">2M+</div>
+                    <div class="text-slate-500 dark:text-slate-400 font-medium">Active Students</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold text-slate-900 dark:text-white mb-2">15k+</div>
+                    <div class="text-slate-500 dark:text-slate-400 font-medium">Online Courses</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold text-slate-900 dark:text-white mb-2">10k+</div>
+                    <div class="text-slate-500 dark:text-slate-400 font-medium">Expert Instructors</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold text-slate-900 dark:text-white mb-2">4.8</div>
+                    <div class="text-slate-500 dark:text-slate-400 font-medium">Average Rating</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Categories -->
+    <section class="py-24 bg-slate-50 dark:bg-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-3xl font-bold text-slate-900 dark:text-white mb-4">Top Categories</h2>
+                    <p class="text-slate-600 dark:text-slate-400">Explore our most popular learning paths</p>
+                </div>
+                <a href="courses.html" class="hidden sm:flex text-indigo-600 dark:text-indigo-400 font-medium hover:text-indigo-700 items-center gap-2">
+                    View All <i class="fa-solid fa-arrow-right text-sm"></i>
+                </a>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="categories-container">
+                <!-- Categories will be injected here via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Courses -->
+    <section class="py-24 bg-white dark:bg-slate-800/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-slate-900 dark:text-white mb-4">Featured Courses</h2>
+                <p class="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">Hand-picked courses from our top instructors to help you master new skills.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8" id="featured-courses-container">
+                <!-- Courses injected via JS -->
+            </div>
+            
+            <div class="mt-12 text-center">
+                <a href="courses.html" class="inline-flex items-center gap-2 bg-white dark:bg-slate-800 text-slate-800 dark:text-white border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 px-6 py-3 rounded-full font-medium transition">
+                    Browse all courses
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 relative overflow-hidden">
+        <div class="absolute inset-0 bg-indigo-600 dark:bg-indigo-900"></div>
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-12">
+                <div class="lg:w-1/2 text-center lg:text-left">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">Become an Instructor</h2>
+                    <p class="text-indigo-100 text-lg mb-8 leading-relaxed">
+                        Share your knowledge and earn money by creating courses. We provide all the tools you need to build your audience and succeed.
+                    </p>
+                    <a href="#" class="inline-block bg-white text-indigo-600 hover:bg-indigo-50 px-8 py-4 rounded-full font-bold text-lg transition shadow-lg">
+                        Start Teaching Today
+                    </a>
+                </div>
+                <div class="lg:w-1/2 flex justify-center">
+                    <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=600&q=80" alt="Instructor" class="rounded-2xl shadow-2xl rotate-3 hover:rotate-0 transition-transform duration-500 border-4 border-white/20">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-300 py-16 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-1">
+                    <a href="index.html" class="flex items-center gap-2 mb-6">
+                        <div class="w-8 h-8 rounded-lg bg-indigo-500 flex items-center justify-center text-white font-bold text-xl">L</div>
+                        <span class="text-xl font-bold text-white">LearnHub</span>
+                    </a>
+                    <p class="text-slate-400 mb-6 leading-relaxed">
+                        Empowering the world to learn and grow. Join millions of learners achieving their goals.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-indigo-500 hover:text-white transition"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-indigo-500 hover:text-white transition"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-indigo-500 hover:text-white transition"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-indigo-500 hover:text-white transition"><i class="fa-brands fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-white font-bold mb-6">LearnHub</h3>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="hover:text-indigo-400 transition">About Us</a></li>
+                        <li><a href="#" class="hover:text-indigo-400 transition">Careers</a></li>
+                        <li><a href="#" class="hover:text-indigo-400 transition">Blog</a></li>
+                        <li><a href="#" class="hover:text-indigo-400 transition">Investors</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-white font-bold mb-6">Resources</h3>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="hover:text-indigo-400 transition">Help Center</a></li>
+                        <li><a href="#" class="hover:text-indigo-400 transition">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-indigo-400 transition">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-indigo-400 transition">Sitemap</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-bold mb-6">Subscribe</h3>
+                    <p class="text-slate-400 mb-4">Get the latest news and course updates.</p>
+                    <form class="flex">
+                        <input type="email" placeholder="Your email" class="w-full bg-slate-800 border border-slate-700 rounded-l-lg px-4 py-2 focus:outline-none focus:border-indigo-500 text-white">
+                        <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 px-4 py-2 rounded-r-lg font-medium transition">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-500">
+                <p>&copy; 2024 LearnHub Inc. All rights reserved.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-white">Terms</a>
+                    <a href="#" class="hover:text-white">Privacy</a>
+                    <a href="#" class="hover:text-white">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Data Scripts -->
+    <script src="data/categories.js"></script>
+    <script src="data/instructors.js"></script>
+    <script src="data/courses.js"></script>
+    <script src="data/reviews.js"></script>
+    
+    <!-- Core Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/ui.js"></script>
+    
+    <!-- Page Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCategories();
+            renderFeaturedCourses();
+        });
+
+        function renderCategories() {
+            const container = document.getElementById('categories-container');
+            if(!container) return;
+            
+            const categories = getCategories().slice(0, 8); // Display top 8
+            
+            let html = '';
+            categories.forEach(cat => {
+                html += `
+                    <a href="courses.html?category=${cat.id}" class="group bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm hover:shadow-xl border border-slate-100 dark:border-slate-700 transition duration-300 transform hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xl mb-4 group-hover:bg-indigo-600 group-hover:text-white transition">
+                            <i class="${cat.icon}"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-2">${cat.name}</h3>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm">${cat.courseCount} Courses</p>
+                    </a>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+
+        function renderFeaturedCourses() {
+            const container = document.getElementById('featured-courses-container');
+            if(!container) return;
+            
+            const courses = getCourses().filter(c => c.isFeatured).slice(0, 4);
+            const instructors = getInstructors();
+            
+            let html = '';
+            courses.forEach(course => {
+                const instructor = instructors.find(i => i.id === course.instructorId);
+                
+                html += `
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl border border-slate-100 dark:border-slate-700 transition duration-300 flex flex-col group">
+                        <div class="relative overflow-hidden aspect-video">
+                            <img src="${course.image}" alt="${course.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <div class="absolute top-3 left-3 bg-white/90 dark:bg-slate-900/90 backdrop-blur text-xs font-bold px-3 py-1 rounded-full text-slate-800 dark:text-slate-200 shadow-sm">
+                                ${course.level}
+                            </div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/30 px-2 py-1 rounded">
+                                    ${getCategories().find(c => c.id === course.categoryId)?.name || 'General'}
+                                </span>
+                                <div class="flex items-center gap-1 text-sm font-medium text-slate-600 dark:text-slate-400">
+                                    <i class="fa-regular fa-clock text-slate-400"></i> ${course.duration}
+                                </div>
+                            </div>
+                            
+                            <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-2 line-clamp-2 leading-tight">
+                                <a href="course-details.html?id=${course.id}" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">
+                                    ${course.title}
+                                </a>
+                            </h3>
+                            
+                            <div class="flex items-center gap-2 mb-4">
+                                <img src="${instructor.image}" class="w-6 h-6 rounded-full" alt="${instructor.name}">
+                                <span class="text-sm text-slate-500 dark:text-slate-400">${instructor.name}</span>
+                            </div>
+                            
+                            <div class="mt-auto border-t border-slate-100 dark:border-slate-700 pt-4 flex items-center justify-between">
+                                <div class="flex items-center gap-1">
+                                    <span class="text-yellow-400 font-bold">${course.rating}</span>
+                                    <i class="fa-solid fa-star text-yellow-400 text-xs"></i>
+                                    <span class="text-xs text-slate-500 dark:text-slate-400 ml-1">(${course.reviews.toLocaleString()})</span>
+                                </div>
+                                <div class="font-bold text-lg text-slate-900 dark:text-white">
+                                    ${formatCurrency(course.price)}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+    </script>
+</body>
+</html>
